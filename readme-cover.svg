@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360" role="img" aria-labelledby="title desc">
+  <title id="title">Mod Fish — Take a break</title>
+  <desc id="desc">蓝色海报上印有金黄色 Mod Fish 标题，右侧是一张带鱼形印章的休息船票。</desc>
+  <rect width="1120" height="360" rx="24" fill="#2457d6"/>
+  <path d="M52 54h1016M52 306h1016" stroke="#9bbaff" stroke-width="2" stroke-dasharray="7 9"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="70" y="185" font-size="107" letter-spacing="-5" font-weight="900" fill="#ffd85a">MOD FISH</text>
+    <text x="76" y="236" font-size="29" font-weight="600" fill="#fffdf6">Take a break. Make it count.</text>
+    <g transform="translate(744 77) rotate(6 142 102)">
+      <path d="M16 0h256a16 16 0 0 1 16 16v70a16 16 0 0 0 0 32v70a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16v-70a16 16 0 0 0 0-32V16A16 16 0 0 1 16 0Z" fill="#fffdf6"/>
+      <path d="M214 14v176" stroke="#087f78" stroke-width="2" stroke-dasharray="5 7"/>
+      <circle cx="107" cy="83" r="49" fill="#ffd85a"/>
+      <path d="m83 83-19-14v28Zm4 0c14-22 40-22 60 0-20 22-46 22-60 0Z" fill="#153d3b"/>
+      <circle cx="130" cy="80" r="4" fill="#fffdf6"/>
+      <text x="107" y="165" text-anchor="middle" font-size="20" font-weight="800" fill="#153d3b">BREAK PASS</text>
+      <path d="m250 78 7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" fill="#087f78"/>
+    </g>
+  </g>
+</svg>
