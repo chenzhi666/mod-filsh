@@ -37,8 +37,7 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      min-width: 320px;
-      padding-bottom: 104px;
+      min-width: min(320px, 100%);
       background: #edf7f2;
       color: var(--ink);
       font-family: var(--font);
@@ -112,6 +111,7 @@
     }
 
     .button {
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -518,7 +518,7 @@
     .variant-poster { overflow: hidden; background: var(--blue); color: var(--white); }
     .poster-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1440px; margin: 0 auto; padding: 26px 42px; }
     .variant-poster .brand-en { color: #dce8ff; }
-    .poster-nav-actions { display: flex; gap: 10px; }
+    .poster-nav-actions { display: flex; flex-wrap: wrap; gap: 10px; }
     .poster-nav .button-secondary { border-color: #a9bdf1; color: var(--white); }
     .poster-nav .button-secondary:hover { background: #1b49b8; }
     .poster-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(330px, .65fr); gap: 42px; max-width: 1440px; margin: 0 auto; padding: 56px 42px 74px; }
@@ -534,7 +534,7 @@
     .pass-head strong { font-size: 18px; }
     .pass-head span { padding: 4px 9px; border-radius: 6px; background: var(--mint); color: var(--teal-dark); font-size: 12px; font-weight: 800; }
     .poster-pass .next-time { position: relative; color: var(--teal-dark); }
-    .poster-pass .countdown { position: relative; color: var(--muted); }
+    .poster-pass .next-label, .poster-pass .countdown { position: relative; color: var(--muted); }
     .pass-details { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 26px 0; padding-block: 18px; border-block: 1px dashed var(--line); }
     .pass-details div + div { padding-left: 14px; border-left: 1px solid var(--line); }
     .pass-details span { display: block; color: var(--muted); font-size: 12px; }
@@ -607,33 +607,11 @@
     .live-stat-grid strong { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
     .live-stat-grid span { color: var(--muted); font-size: 12px; }
 
-    /* Prototype controls and dialogs */
-    .prototype-switcher {
-      position: fixed;
-      left: 50%;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 62px;
-      padding: 7px;
-      border: 1px solid #52706b;
-      border-radius: 18px;
-      background: var(--ink);
-      color: var(--white);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-      transform: translateX(-50%);
-    }
-    .switcher-arrow { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 11px; background: #28524e; color: var(--white); }
-    .switcher-arrow:hover { background: #3a6963; }
-    .switcher-label { min-width: 152px; padding: 0 12px; text-align: center; }
-    .switcher-label small { display: block; color: #c3dad4; font-size: 12px; }
-    .switcher-label strong { font-size: 14px; }
+    /* Feedback and dialogs */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 100px;
+      bottom: max(24px, env(safe-area-inset-bottom));
       z-index: 80;
       max-width: min(520px, calc(100vw - 32px));
       padding: 14px 20px;
@@ -647,6 +625,7 @@
       transition: opacity 180ms ease, transform 180ms ease;
     }
     .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+    body[data-variant="A"] .toast { bottom: 100px; }
     dialog {
       width: min(560px, calc(100vw - 32px));
       max-height: calc(100vh - 48px);
@@ -696,7 +675,6 @@
     }
 
     @media (max-width: 900px) {
-      body { padding-bottom: 154px; }
       .app-rail { display: none; }
       .app-shell { margin-left: 0; }
       .app-topbar { padding: 26px 24px 18px; }
@@ -767,9 +745,8 @@
       .rewards-grid { grid-template-columns: 1fr; }
       .reward-item { grid-template-columns: 1fr; }
       .reward-side { flex-direction: row; align-items: center; }
-      .poster-nav { padding: 20px 16px; }
+      .poster-nav { flex-wrap: wrap; gap: 12px; padding: 20px 16px; }
       .poster-nav .brand-en { display: none; }
-      .poster-nav-actions .button-secondary { display: none; }
       .poster-nav-actions .button { min-height: 44px; padding: 8px 12px; font-size: 13px; }
       .poster-hero { padding: 34px 18px 48px; }
       .poster-title h1 { font-size: clamp(48px, 14.8vw, 72px); }
@@ -783,7 +760,8 @@
       .ticker-inner { justify-content: flex-start; gap: 28px; }
       .ticker-inner span:nth-child(3) { display: none; }
       .variant-live { padding-inline: 16px; }
-      .live-topbar { align-items: flex-start; }
+      .live-topbar { flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+      .live-topbar-actions { gap: 8px; }
       .live-status { font-size: 12px; }
       .live-topbar-actions .live-status { display: none; }
       .live-topbar .brand-name { font-size: 18px; }
@@ -798,9 +776,6 @@
       .schedule-slot::before { top: 5px; left: -28px; }
       .live-side { grid-template-columns: 1fr; }
       .live-stat-grid strong { font-size: 23px; }
-      .prototype-switcher { bottom: max(12px, env(safe-area-inset-bottom)); min-height: 58px; }
-      .switcher-label { min-width: 136px; padding-inline: 5px; }
-      .toast { bottom: 158px; }
       .dialog-head, .dialog-body, .dialog-actions { padding-inline: 20px; }
       .checkin-options { grid-template-columns: 1fr 1fr; }
       .option-card { padding: 14px; }
@@ -808,7 +783,7 @@
     }
 
     /* A — an actual phone prototype, with its own viewport and bottom navigation. */
-    .variant-app { min-height: calc(100vh - 36px); padding: 32px 16px 128px; background: #e4f0eb; }
+    .variant-app { min-height: calc(100vh - 36px); padding: 32px 16px; background: #e4f0eb; }
     .variant-app .app-rail { display: none; }
     .variant-app .app-shell {
       position: relative;
@@ -841,7 +816,7 @@
     .phone-app-brand .brand-mark { width: 36px; height: 36px; }
     .phone-app-brand .brand-mark .icon { width: 24px; height: 24px; }
     .phone-app-brand strong { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; }
-    .phone-app-brand > span:last-child { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .phone-app-brand .button { min-height: 44px; margin-left: auto; padding: 8px 12px; font-size: 13px; }
     .variant-app .app-topbar { flex: 0 0 auto; gap: 12px; padding: 16px 20px 12px; background: var(--paper); }
     .variant-app .app-topbar h1 { margin-bottom: 5px; font-size: 25px; }
     .variant-app .app-topbar p { max-width: 29ch; font-size: 12px; }
@@ -966,8 +941,6 @@
       .phone-status { display: none; }
       .phone-app-brand { padding-top: calc(16px + env(safe-area-inset-top)); }
       .variant-app .mobile-nav { padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
-      body[data-variant="A"] .prototype-switcher { display: none; }
-      body[data-variant="A"] .toast { bottom: 100px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -975,7 +948,7 @@
     }
   </style>
 </head>
-<body data-variant="A">
+<body data-variant="B">
   <!-- PROTOTYPE: Three structurally different presentations of one Mod Fish demo, switchable via ?variant=A|B|C. In-memory only; no real monitoring, payments or sponsor relationships. -->
   <a class="skip-link" href="#main-content">跳到主要内容</a>
 
@@ -1010,7 +983,7 @@
   <div class="demo-notice"><span class="prototype-tag">可交互原型</span>所有数据均为模拟，不会读取真实设备、发送真实群消息或发生真实扣款</div>
 
   <main id="main-content">
-    <section class="variant variant-app" data-variant-panel="A" aria-label="App 手机原型展示模式">
+    <section class="variant variant-app" data-variant-panel="A" aria-label="App 手机原型展示模式" hidden>
       <aside class="app-rail">
         <div class="brand">
           <span class="brand-mark"><svg class="icon"><use href="#i-fish"/></svg></span>
@@ -1044,7 +1017,8 @@
         </div>
         <div class="phone-app-brand">
           <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-fish"/></svg></span>
-          <strong>摸了么</strong><span>MOD FISH</span>
+          <strong>摸了么</strong>
+          <a class="button button-secondary" href="?" data-destination="B">返回首页</a>
         </div>
         <header class="app-topbar">
           <div><h1 data-bind="viewTitle">今天，也别太拼</h1><p data-bind="viewSubtitle">下午好，阿 May。工作做不完，鱼要先摸完。</p></div>
@@ -1166,10 +1140,14 @@
       </div>
     </section>
 
-    <section class="variant variant-poster" data-variant-panel="B" aria-label="活动海报展示模式" hidden>
+    <section class="variant variant-poster" data-variant-panel="B" aria-label="活动首页">
       <nav class="poster-nav" aria-label="活动导航">
         <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-fish"/></svg></span><span class="brand-copy"><span class="brand-name">摸了么</span><span class="brand-en">MOD FISH · 海外版</span></span></div>
-        <div class="poster-nav-actions"><button class="button button-secondary" data-action="show-rules">活动规则</button><button class="button button-sun" data-action="open-app">进入 App 演示</button></div>
+        <div class="poster-nav-actions">
+          <button class="button button-secondary" type="button" data-action="show-rules">活动规则</button>
+          <a class="button button-secondary" href="?variant=C" data-destination="C">查看团队战报</a>
+          <a class="button button-sun" href="?variant=A" data-destination="A">进入 App 演示</a>
+        </div>
       </nav>
       <div class="poster-hero">
         <div class="poster-title"><svg class="poster-fish" aria-hidden="true"><use href="#i-fish"/></svg><h1><span>一起摸鱼，</span><span>挑战瓜分百万奖金池！</span></h1><p>准时放松，组队上榜。让每一次咖啡、散步和放空，都成为你今天应得的高光时刻。</p><button class="button button-sun" data-action="open-checkin">领取今日摸鱼机会<svg class="icon"><use href="#i-right"/></svg></button></div>
@@ -1183,7 +1161,7 @@
     </section>
 
     <section class="variant variant-live" data-variant-panel="C" aria-label="团队战报展示模式" hidden>
-      <header class="live-topbar"><div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-fish"/></svg></span><span class="brand-copy"><span class="brand-name">摸了么</span><span class="brand-en">MOD FISH</span></span></div><div class="live-topbar-actions"><div class="live-status"><span class="live-dot"></span>摸鱼大队实时播报 · 模拟</div><button class="button button-primary" data-action="open-checkin">立即打卡</button></div></header>
+      <header class="live-topbar"><div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-fish"/></svg></span><span class="brand-copy"><span class="brand-name">摸了么</span><span class="brand-en">MOD FISH</span></span></div><div class="live-topbar-actions"><div class="live-status"><span class="live-dot"></span>摸鱼大队实时播报 · 模拟</div><a class="button button-secondary" href="?" data-destination="B">返回首页</a><button class="button button-primary" data-action="open-checkin">立即打卡</button></div></header>
       <div class="live-heading"><div><h1>全队的摸鱼节奏，一屏掌握</h1><p>打卡、漏卡警告、反内卷记录与周期排名同步呈现。适合演示小队群播报和团队数据战报。</p></div><div class="live-pool"><span>模拟奖金池</span><strong>¥ <span data-bind="pool">128,640.50</span></strong></div></div>
       <div class="live-grid">
         <section class="live-feed-panel"><div class="section-heading"><div><h2>此刻，大家在摸什么</h2><p>小队动态自动汇总 · 最近 5 条</p></div><svg class="icon"><use href="#i-users"/></svg></div><div class="live-feed" data-feed data-limit="5"></div><div class="schedule-line" aria-label="今日点卡节奏"><div class="schedule-slot is-done"><strong>10:30</strong><span>咖啡时刻</span></div><div class="schedule-slot is-done"><strong>12:00</strong><span>午饭散步</span></div><div class="schedule-slot is-done"><strong>14:00</strong><span>窗边放空</span></div><div class="schedule-slot"><strong data-bind="next">15:30</strong><span>下一次点卡</span></div><div class="schedule-slot"><strong>17:00</strong><span>收工倒计时</span></div></div><button class="button button-sun" data-action="simulate-warning">演示一条自动漏卡警告</button></section>
@@ -1214,20 +1192,10 @@
 
   <dialog id="notifications-dialog" aria-labelledby="notifications-title"><div class="dialog-head"><div><h2 id="notifications-title">摸鱼群通知</h2><p>最新打卡与自动警告都在这里。</p></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="关闭通知"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body"><div class="team-feed" data-feed data-limit="8"></div></div><div class="dialog-actions"><button class="button button-danger" type="button" data-action="simulate-warning">演示自动警告</button><button class="button" type="button" data-action="close-dialog">看完了</button></div></dialog>
 
-  <div class="prototype-switcher" aria-label="原型展示模式切换">
-    <button class="switcher-arrow" data-action="previous-variant" aria-label="上一个展示模式"><svg class="icon"><use href="#i-left"/></svg></button>
-    <div class="switcher-label"><small>展示模式 · 可用左右方向键</small><strong data-bind="variantName">A · App 原型</strong></div>
-    <button class="switcher-arrow" data-action="next-variant" aria-label="下一个展示模式"><svg class="icon"><use href="#i-right"/></svg></button>
-  </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
   <script>
     // All prototype state is intentionally in memory and resets on refresh.
-    const variants = [
-      { key: 'A', name: 'A · App 原型' },
-      { key: 'B', name: 'B · 活动海报' },
-      { key: 'C', name: 'C · 团队战报' }
-    ];
     const periods = {
       day: { label: '今日', multiplier: 1 },
       week: { label: '本周', multiplier: 4.6 },
@@ -1270,7 +1238,7 @@
 
     function initialState() {
       return {
-        variant: 'A', view: 'home', period: 'week', board: 'fish',
+        variant: 'B', view: 'home', period: 'week', board: 'fish',
         minutes: 128, checkins: 6, score: 860, next: '15:30', countdown: 1122,
         reminder: true, phone: true, desktop: true, pool: 128640.50, deposit: 88,
         penaltyTotal: 12, overtimeCount: 1, claimed: new Set(), selectedReward: 'kfc',
@@ -1296,10 +1264,12 @@
       };
     }
 
-    const params = new URLSearchParams(window.location.search);
-    const requestedVariant = params.get('variant')?.toUpperCase();
+    function variantFromLocation() {
+      const key = new URLSearchParams(window.location.search).get('variant')?.toUpperCase();
+      return key === 'A' || key === 'C' ? key : 'B';
+    }
     let state = initialState();
-    state.variant = variants.some(item => item.key === requestedVariant) ? requestedVariant : 'A';
+    state.variant = variantFromLocation();
     let toastTimer;
 
     const $all = selector => [...document.querySelectorAll(selector)];
@@ -1351,8 +1321,6 @@
     function render() {
       document.body.dataset.variant = state.variant;
       $all('[data-variant-panel]').forEach(panel => { panel.hidden = panel.dataset.variantPanel !== state.variant; });
-      const variant = variants.find(item => item.key === state.variant);
-      setText('variantName', variant.name);
       setText('minutes', state.minutes);
       setText('checkins', state.checkins);
       setText('score', number(state.score));
@@ -1431,20 +1399,30 @@
       toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2800);
     }
 
-    function setVariant(key) {
+    function showVariant(key) {
+      document.querySelector('dialog[open]')?.close();
       state.variant = key;
-      const url = new URL(window.location.href);
-      url.searchParams.set('variant', key);
-      try { window.history.replaceState({}, '', url); } catch { /* File URLs may reject history updates in older browsers. */ }
       render();
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      const heading = document.querySelector('.variant:not([hidden]) h1');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
     }
 
-    function cycleVariant(direction) {
-      const index = variants.findIndex(item => item.key === state.variant);
-      const next = (index + direction + variants.length) % variants.length;
-      setVariant(variants[next].key);
+    function navigateTo(key) {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      if (key === 'B') url.searchParams.delete('variant');
+      else url.searchParams.set('variant', key);
+      try { window.history.pushState({}, '', url); }
+      catch { window.location.assign(url); return; }
+      showVariant(key);
     }
+
+    window.addEventListener('popstate', () => {
+      const key = variantFromLocation();
+      if (key !== state.variant) showVariant(key);
+    });
 
     function simulateWarning() {
       state.huangWarnings += 1;
@@ -1524,15 +1502,19 @@
     }
 
     document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-destination]');
+      if (link && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        navigateTo(link.dataset.destination);
+        return;
+      }
       const button = event.target.closest('[data-action]');
       if (!button) return;
       const action = button.dataset.action;
-      if (action === 'previous-variant') cycleVariant(-1);
-      if (action === 'next-variant') cycleVariant(1);
-      if (action === 'open-app') { state.view = 'home'; setVariant('A'); }
+      if (action === 'open-app') navigateTo('A');
       if (action === 'set-view') {
         state.view = button.dataset.view;
-        setVariant('A');
+        render();
         document.querySelector('.app-content').scrollTo(0, 0);
       }
       if (action === 'open-checkin') openDialog('checkin-dialog');
@@ -1618,14 +1600,6 @@
       document.querySelector('#schedule-dialog').close();
       render();
       showToast(`下一次点卡已调整为 ${state.next}，提醒已开启（模拟）`);
-    });
-
-    document.addEventListener('keydown', event => {
-      const target = event.target;
-      const isEditing = target.matches('input, textarea, select, [contenteditable="true"]');
-      if (isEditing || document.querySelector('dialog[open]')) return;
-      if (event.key === 'ArrowLeft') { event.preventDefault(); cycleVariant(-1); }
-      if (event.key === 'ArrowRight') { event.preventDefault(); cycleVariant(1); }
     });
 
     $all('dialog').forEach(dialog => {
