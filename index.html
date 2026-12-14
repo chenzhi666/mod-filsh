@@ -585,6 +585,12 @@
     .poster-pass .button { position: relative; width: 100%; }
     .pass-foot { position: relative; margin: 14px 0 0; color: var(--muted); text-align: center; font-size: 12px; }
     .poster-ticker { overflow: hidden; border-block: 2px solid var(--ink); background: var(--sun); color: var(--ink); }
+    .poster-promo { padding: clamp(32px, 6vw, 72px) clamp(16px, 5vw, 42px); background: var(--paper); color: var(--ink); }
+    .poster-promo-inner { max-width: 920px; margin-inline: auto; }
+    .poster-promo h2 { margin-bottom: 8px; font-size: clamp(28px, 4vw, 46px); }
+    .poster-promo p { margin-bottom: 20px; color: var(--muted); }
+    .poster-promo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--blue); }
+    .poster-promo .button { margin-top: 12px; min-height: 44px; }
     .ticker-inner { display: flex; justify-content: space-around; gap: 48px; min-width: max-content; padding: 14px 30px; font-weight: 900; }
     .ticker-inner span { display: inline-flex; align-items: center; gap: 10px; }
     .ticker-inner .icon { width: 20px; height: 20px; }
@@ -1218,10 +1224,20 @@
         </div>
       </nav>
       <div class="poster-hero">
-        <div class="poster-title"><svg class="poster-fish" aria-hidden="true"><use href="#i-fish"/></svg><h1><span>一起摸鱼，</span><span>挑战瓜分百万奖金池！</span></h1><p>准时放松，组队上榜。让每一次咖啡、散步和放空，都成为你今天应得的高光时刻。</p><div class="poster-hero-actions"><button class="button button-sun" type="button" data-action="open-checkin">领取今日摸鱼机会<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button><a class="button poster-join-link" href="#contribute">一起做下一版</a></div></div>
+        <div class="poster-title"><svg class="poster-fish" aria-hidden="true"><use href="#i-fish"/></svg><h1><span>一起摸鱼，</span><span>挑战瓜分百万奖金池！</span></h1><p>准时放松，组队上榜。让每一次咖啡、散步和放空，都成为你今天应得的高光时刻。</p><div class="poster-hero-actions"><button class="button button-sun" type="button" data-action="open-checkin">领取今日摸鱼机会<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button><a class="button poster-join-link" href="#promo">看 30 秒宣传片</a><a class="button poster-join-link" href="#contribute">一起做下一版</a></div></div>
         <section class="poster-pass" aria-label="摸鱼通行证"><div class="pass-head"><strong>今日摸鱼通行证</strong><span>NO. 008642</span></div><div class="next-label"><svg class="icon"><use href="#i-clock"/></svg>下一次点卡</div><div class="next-time" data-bind="next">15:30</div><div class="countdown">还剩 <span data-bind="countdown">00:18:42</span></div><div class="pass-details"><div><span>已摸</span><strong><span data-bind="minutes">128</span>′</strong></div><div><span>打卡</span><strong data-bind="checkins">6</strong></div><div><span>排名</span><strong>#<span data-bind="rank">9</span></strong></div></div><button class="button button-primary" data-action="open-checkin"><svg class="icon"><use href="#i-fish"/></svg>立即摸鱼打卡</button><p class="pass-foot">演示通行证 · 无真实奖金或交易</p></section>
       </div>
       <div class="poster-ticker" aria-label="活动亮点"><div class="ticker-inner"><span><svg class="icon"><use href="#i-check"/></svg>8,642 人今日准时摸鱼</span><span><svg class="icon"><use href="#i-gift"/></svg>免单券等待认领</span><span><svg class="icon"><use href="#i-users"/></svg>组队摸鱼更快乐</span></div></div>
+      <section class="poster-promo" id="promo" aria-labelledby="promo-title" tabindex="-1">
+        <div class="poster-promo-inner">
+          <h2 id="promo-title">30 秒认识「摸了么」</h2>
+          <p>从休息打卡到摸鱼榜、内卷榜和团队战报，最后看看怎么通过「摸鱼船票」参与项目。片中金额和提醒均为模拟。</p>
+          <video controls playsinline preload="none" poster="promo-cover.png" width="1280" height="720" aria-label="摸了么 30 秒宣传片">
+            <source src="mod-fish-promo.mp4" type="video/mp4">
+          </video>
+          <a class="button button-secondary" href="mod-fish-promo.mp4" download>下载 MP4</a>
+        </div>
+      </section>
       <section class="poster-board"><div class="poster-board-heading"><h2>今天，谁最会摸？</h2><div class="period-tabs" role="tablist" aria-label="海报排行周期"><button class="period-tab" data-action="set-period" data-period="day">日</button><button class="period-tab is-active" data-action="set-period" data-period="week">周</button><button class="period-tab" data-action="set-period" data-period="month">月</button><button class="period-tab" data-action="set-period" data-period="year">年</button></div></div><div class="ranking-main"><div class="board-tabs" role="tablist" aria-label="海报榜单类型"><button class="board-tab is-active" data-action="set-board" data-board="fish">摸鱼榜</button><button class="board-tab" data-action="set-board" data-board="work">内卷榜</button></div><div data-board-table data-compact="true"></div></div></section>
       <section class="poster-rewards"><div class="poster-rewards-inner"><h2>摸鱼上榜，免单安排</h2><p class="lead">从咖啡到疯狂星期四，把摸鱼值换成看得见的小确幸。品牌与奖励均为合作设想，并非真实赞助。</p><div class="rewards-grid" data-rewards></div></div></section>
       <section class="poster-steps" aria-label="参与活动三步"><div class="poster-step"><strong>第 1 步 · 准时打卡</strong><p>设好点卡，忙里偷闲。每次放松都能累计摸鱼值。</p></div><div class="poster-step"><strong>第 2 步 · 组队上榜</strong><p>漏卡会被群内提醒，内卷会留下记录并罚入模拟保证金。</p></div><div class="poster-step"><strong>第 3 步 · 瓜分奖励</strong><p>日、周、月、年榜单持续结算，优胜者瓜分模拟奖池和免单券。</p></div></section>

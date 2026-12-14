@@ -10,11 +10,18 @@
 
 <p align="center">
   <a href="https://chenzhi666.github.io/mod-filsh/"><strong>打开在线演示</strong></a>
+  · <a href="https://chenzhi666.github.io/mod-filsh/#promo">观看 30 秒宣传片</a>
   · <a href="https://chenzhi666.github.io/mod-filsh/?variant=A">直达 App</a>
   · <a href="CONTRIBUTING.md">参与贡献</a>
   · <a href="https://github.com/chenzhi666/mod-filsh/issues/new">提 Issue</a>
   · <a href="https://github.com/chenzhi666/mod-filsh">去 GitHub 点 Star</a>
 </p>
+
+## 30 秒认识「摸了么」
+
+[![摸了么宣传片封面：工作有进度条，休息也该有个按钮。点击前往播放器。](promo-cover.png)](https://chenzhi666.github.io/mod-filsh/#promo)
+
+[在线播放](https://chenzhi666.github.io/mod-filsh/#promo) · [下载 MP4](https://chenzhi666.github.io/mod-filsh/mod-fish-promo.mp4)
 
 ## 一个原型，三种玩法
 
