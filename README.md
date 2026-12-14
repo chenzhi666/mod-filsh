@@ -4,9 +4,9 @@
 
 「摸了么」是一个带点玩笑的休息打卡原型。我们想试试：如果团队把“准时休息”当成一件值得庆祝的事，而不是一件需要躲着做的事，工作日会不会轻松一点？
 
-[在线体验（GitHub Pages）](https://chenzhi666.github.io/mod-filsh/) · [提一个点子](https://github.com/chenzhi666/mod-filsh/issues/new) · [查看待讨论的问题](https://github.com/chenzhi666/mod-filsh/issues)
+[**打开在线演示**](https://chenzhi666.github.io/mod-filsh/) · [提 Issue](https://github.com/chenzhi666/mod-filsh/issues/new) · [查看待讨论的问题](https://github.com/chenzhi666/mod-filsh/issues) · [去 GitHub 点 Star](https://github.com/chenzhi666/mod-filsh)
 
-![摸了么 App 原型：手机屏幕内的休息打卡弹层](preview-app-dialog.png)
+[![打开摸了么在线演示：手机屏幕内的休息打卡](preview-app-dialog.png)](https://chenzhi666.github.io/mod-filsh/?variant=A)
 
 ## 30 秒，给自己打个卡
 
@@ -38,4 +38,6 @@ cd mod-filsh
 
 用浏览器打开 [index.html](index.html) 即可。原型使用原生 HTML、CSS 和 JavaScript，不需要安装依赖，也不需要 API 密钥。也可以先看 [移动端截图](preview-mobile.png)、[活动海报截图](preview-poster.png) 或 [团队战报截图](preview-live.png)。
 
-如果这个点子让你想起了一个总忘记休息的搭子，把项目发给 TA。**别只比谁更忙，来一起把休息设计得更好。**
+如果你想留着这个项目以后再看，可以在仓库右上角点 **Star**。如果它让你想起了一个总忘记休息的搭子，也欢迎把[在线演示](https://chenzhi666.github.io/mod-filsh/)发给 TA。
+
+**别只比谁更忙，来一起把休息设计得更好。**
